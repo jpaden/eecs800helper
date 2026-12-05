@@ -1,0 +1,5 @@
+name: ers
+credit: ERS raw data file ersdata.hw3 and radar parameters provided by Howard Zebker,
+  Stanford University, from homework 3 and homework 4 of his course GP265/EE355 "Imaging
+  Radar and Applications".
+beamwidth_fraction: 0.8

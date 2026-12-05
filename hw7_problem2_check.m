@@ -59,6 +59,9 @@ function results = hw7_problem2_check(varargin)
 %   * max_vals and max_val are left out. They are complex and a student who
 %     takes max of abs(...) gets real values with the same peak location.
 %     max_rows, max_col and max_row cover those lines.
+%   * The oversampled tile search only covers the interior of the valid
+%     lags (search_rows and search_cols). max_rows is an index into that
+%     searched region. max_row and max_col are indexes into xcorr_tile_M.
 %   * Frow and Fcol are scatteredInterpolant objects, not numbers. They are
 %     covered by row_offset_full and col_offset_full.
 %   * The optional power detection in section 3 must be left off (if 0) as
@@ -120,7 +123,7 @@ ref = { ...
   '7', 'xcorr_tile_M', 'a', [352 352], 14941.4849491662, ...
     -46.9517240922015 + 15.7844328598939i, ...
     -43.8667169511508 + 13.8694638675722i, '', [], -2.51195591849557, 646.113242451627;
-  '7', 'max_rows', 'a', [1 52], 218.872108775879, 44, 18, '', [], NaN, 0;
+  '7', 'max_rows', 'a', [1 48], 189.354165520593, 44, 16, '', [], NaN, 0;
   '7', 'max_col', 's', [1 1], 42, 0, 0, '', [], [], [];
   '7', 'max_row', 's', [1 1], 19, 0, 0, '', [], [], [];
   '7', 'lag_row', 's', [1 1], 2.5, 0, 0, '', [], [], [];

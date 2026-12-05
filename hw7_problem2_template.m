@@ -396,6 +396,19 @@ Nr_search = diff(Nr_offsets);
 % correlation (only the valid offsets)
 Nc_search = diff(Nc_offsets);
 
+% search_rows: rows of the oversampled tile cross correlation that are
+% searched for the peak. The valid lags are the first Nr_search*Mr rows.
+% The polynomial peak fit uses the rows rel_rows around the peak, so the
+% first -rel_rows(1) rows and the last rel_rows(end) rows of the valid lags
+% are not searched. Without this a peak on the edge of the valid lags
+% stops the script with an index error.
+search_rows = 1-rel_rows(1) : Nr_search*Mr-rel_rows(end);
+
+% search_cols: columns of the oversampled tile cross correlation that are
+% searched for the peak. Same as search_rows but with Nc_search, Mc, and
+% rel_cols.
+search_cols = 1-rel_cols(1) : Nc_search*Mc-rel_cols(end);
+
 % Nr_zero_M: number of rows in the oversampled tile cross correlation
 Nr_zero_M = Nr_zero*Mr;
 
@@ -563,17 +576,22 @@ for Nc_0_idx = 1:length(Nc_0_list) % Each column of tiles
     % max_vals: maximum value in each column of the searched region of
     % xcorr_tile_M
     % max_rows: row index of the maximum value in each column
-    % Use the max function with two outputs. The searched region is the
-    % first Nr_search*Mr rows and the first Nc_search*Mc columns of
-    % xcorr_tile_M.
+    % Use the max function with two outputs. The searched region is
+    % search_rows and search_cols of xcorr_tile_M, which is the interior of
+    % the valid lags.
     % HERE
 
     % max_val: maximum value of the searched region of xcorr_tile_M
-    % max_col: column index of the maximum value
+    % max_col: column index of the maximum value in the searched region
     % Use the max function on max_vals with two outputs.
     % HERE
 
-    % max_row: row index of the maximum value
+    % max_row: row index of the maximum value in xcorr_tile_M. max_rows is
+    % an index into the searched region so use it to index search_rows.
+    % HERE
+
+    % max_col: column index of the maximum value in xcorr_tile_M. Use the
+    % index into the searched region to index search_cols.
     % HERE
 
     % lag_row: estimated row shift from the oversampled cross correlation.
