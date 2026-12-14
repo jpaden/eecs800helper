@@ -68,6 +68,12 @@ function results = hw6_problem2_check(varargin)
 %     the coherent-sum phase of every array through data_window is zero and
 %     their angle norms must be zero. data_img is the first answer with a
 %     non-trivial angle norm.
+%   * The norm of angle(sar_phase_center) is not checked (the angle_norm
+%     reference of that row is empty). For a real array it counts the
+%     negative elements, and the first element, the mean of raw.x, is
+%     numerically zero: rounding noise that can have either sign or be an
+%     exact zero. The row is checked on its size, its norm and its first
+%     and last elements.
 %   * time_img_Mt, range_img_Mt and x_img_Mx are from the section 10 loop
 %     over targets and hold the values for the last target.
 %   * Run hw6_problem1 first: this problem reads the raw data it saves.
@@ -152,7 +158,7 @@ ref = { ...
   '6', 'dy', 's', [1 1], -0.298232825753494, 0, 0, '', [], [], [];
   '6', 'x', 'a', [1 141], 134.741309465137, -19.5151404101591, 19.5151404101591, '', [], NaN, 26.2844499291169;
   '6', 'y', 'a', [136 1], 136.551558803321, 20.2798321512376, -19.9815993254841, '', [], NaN, 25.7150441351553;
-  '6', 'sar_phase_center', 'a', [3 1], 5773.50269189626, -2.41886888769396e-15, 5000, '', [], NaN, 3.14159265358979;
+  '6', 'sar_phase_center', 'a', [3 1], 5773.50269189626, -2.41886888769396e-15, 5000, '', [], NaN, [];
   '6', 't_ref', 's', [1 1], 3.85166640308851e-05, 0, 0, '', [], [], [];
   '6', 'time_img', 'a', [136 1], 0.000449166952636767, 3.83813715536393e-05, 3.86499669128772e-05, '', [], NaN, 0;
   '7', 'df', 's', [1 1], 3695696.9831559, 0, 0, '', [], [], [];
