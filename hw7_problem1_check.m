@@ -55,6 +55,13 @@ function results = hw7_problem1_check(varargin)
 %     changes every array from that point on.
 %   * The first and last elements of H_window_lpf are zero crossings of the
 %     sinc, so they are numerically zero.
+%   * The norm of angle(H_window_lpf) is not checked (the angle_norm
+%     reference of that row is empty). For a real array it counts the
+%     negative elements, and 20 elements of the kernel are on zero crossings
+%     of the sinc: up to MATLAB R2025b they are rounding noise with a
+%     negative sign, and since R2026a, where sinc is calculated with sinpi,
+%     they are exact zeros. The row is checked on its size, its norm and its
+%     first and last elements.
 %   * The reference was generated with the parameters as distributed
 %     (img.Nr, img.Nc, signal_power, SNR_dB, oversample, Nr_lpf, Nc_lpf,
 %     shift_row, shift_col and rng(0)). Changing any of them invalidates the
@@ -95,7 +102,7 @@ ref = { ...
   '4', 'primary_img_unfiltered', 'a', [200 200], 199.123931355211, ...
     0.380188080394221 - 0.554531154122964i, ...
     -0.520389853508718 - 1.66133449570207i, '', [], -1.81605020871506, 362.502334646293;
-  '4', 'H_window_lpf', 'a', [11 11], 1, 6.39771446427243e-34, 6.39771446427243e-34, '', [], NaN, 24.3346720558417;
+  '4', 'H_window_lpf', 'a', [11 11], 1, 6.39771446427243e-34, 6.39771446427243e-34, '', [], NaN, [];
   '4', 'primary_img_noiseless', 'a', [200 200], 200.457094059745, ...
     0.2750294788941 - 0.451779292850467i, ...
     -0.127376833745721 - 0.46266487613484i, '', [], -1.80674476371352, 363.078286170589;
