@@ -344,7 +344,7 @@ for t_idx = 1:size(target.pos,2)
   % position to the target
   % HERE
 
-  % squint_ang_c: Calculate the instantaneous squint angle for each radar
+  % squint_ang: Calculate the instantaneous squint angle for each radar
   % position to the target
   % HERE
 
